@@ -1,12 +1,13 @@
 interface PDFPage {
   getViewport(options: { scale: number }): { width: number; height: number }
-  render(options: { canvas: HTMLCanvasElement; viewport: unknown }): { promise: Promise<void> }
+  render(options: { canvas: HTMLCanvasElement; viewport: unknown; intent: 'print' }): {
+    promise: Promise<void>
+  }
   cleanup(): void
 }
 interface PDFDocument {
   numPages: number
   getPage(index: number): Promise<PDFPage>
-  destroy(): Promise<void>
 }
 export interface Pages {
   count: number
@@ -57,7 +58,9 @@ export async function openPages(file: File): Promise<Pages> {
   pdf.GlobalWorkerOptions.workerSrc = new URL('build/pdf.worker.min.mjs', base).href
   const data = new Uint8Array(await file.arrayBuffer())
   const digest = await crypto.subtle.digest('SHA-256', data)
-  const fingerprint = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')
+  const fingerprint = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join(
+    '',
+  )
   const task = pdf.getDocument({
     data,
     wasmUrl: new URL('wasm/', base).href,
@@ -73,7 +76,7 @@ export async function openPages(file: File): Promise<Pages> {
     count: doc.numPages,
     fingerprint,
     close: () => {
-      void doc.destroy()
+      void task.destroy()
     },
     async read(index) {
       const page = await doc.getPage(index)
@@ -83,7 +86,9 @@ export async function openPages(file: File): Promise<Pages> {
         const viewport = page.getViewport({ scale: 2030 / Math.max(size.width, size.height) })
         canvas.width = Math.ceil(viewport.width)
         canvas.height = Math.ceil(viewport.height)
-        await page.render({ canvas, viewport }).promise
+        // PDF.js display rendering waits for animation frames, which stop
+        // when the host hides the scanner. Print rendering runs offscreen.
+        await page.render({ canvas, viewport, intent: 'print' }).promise
         return await new Promise<Blob>((resolve, reject) =>
           canvas.toBlob(
             (blob) => (blob ? resolve(blob) : reject(Error('Could not render this page.'))),

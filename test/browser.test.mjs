@@ -8,12 +8,18 @@ let browser, server, site
 before(async () => {
   server = createServer(async (req, res) => {
     const name = new URL(req.url, 'http://localhost').pathname.slice(1) || 'index.html'
+    if (name === 'host.html') {
+      res.setHeader('Content-Type', 'text/html')
+      res.end('<main></main>')
+      return
+    }
     try {
       const body = await readFile(new URL('../dist/' + name, import.meta.url))
       res.setHeader(
         'Content-Type',
-        { js: 'text/javascript', css: 'text/css', html: 'text/html' }[name.split('.').at(-1)] ??
-          'application/octet-stream',
+        { js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', html: 'text/html' }[
+          name.split('.').at(-1)
+        ] ?? 'application/octet-stream',
       )
       res.end(body)
     } catch {
@@ -156,43 +162,48 @@ test('the offline converter reopens after the first install without copying inpu
 
 test('reload resumes at the first unfinished PDF page and keeps every bar in order', async () => {
   const page = await browser.newPage()
-  await page.route('**/omr-worker.js', (route) => route.fulfill({
-    contentType: 'text/javascript',
-    body: `onmessage = ({ data }) => {
+  await page.route('**/omr-worker.js', (route) =>
+    route.fulfill({
+      contentType: 'text/javascript',
+      body: `onmessage = ({ data }) => {
       if (data.type === 'init') return postMessage({ type: 'ready' })
       const xml = '<score-partwise><part id="p"><measure><note><pitch><step>' +
         ['C', 'D', 'E'][data.id - 1] +
         '</step><octave>4</octave></pitch><duration>1</duration></note></measure></part></score-partwise>'
       postMessage({ type: 'result', id: data.id, xml })
     }`,
-  }))
+    }),
+  )
   const scan = async (interrupt = false, fingerprint = 'document-a') =>
-    page.evaluate(async ({ interrupt, fingerprint }) => {
-      const { scan } = await import('./reader.js')
-      const reads = []
-      const controller = new AbortController()
-      const pages = {
-        count: 3,
-        fingerprint,
-        async read(index) {
-          reads.push(index)
-          if (index === 2 && interrupt) controller.abort()
-          return new Blob(['page'])
-        },
-      }
-      try {
-        const score = await scan(pages, 1, 3, controller.signal, () => {})
-        const xml = await score.export('Test').text()
-        const doc = new DOMParser().parseFromString(xml, 'application/xml')
-        const notes = [...doc.querySelectorAll('measure')].map((bar) =>
-          bar.getAttribute('number') + bar.querySelector('step').textContent,
-        )
-        return { reads, notes }
-      } catch (e) {
-        if (e.name !== 'AbortError') throw e
-        return { reads }
-      }
-    }, { interrupt, fingerprint })
+    page.evaluate(
+      async ({ interrupt, fingerprint }) => {
+        const { scan } = await import('./reader.js')
+        const reads = []
+        const controller = new AbortController()
+        const pages = {
+          count: 3,
+          fingerprint,
+          async read(index) {
+            reads.push(index)
+            if (index === 2 && interrupt) controller.abort()
+            return new Blob(['page'])
+          },
+        }
+        try {
+          const score = await scan(pages, 1, 3, controller.signal, () => {})
+          const xml = await score.export('Test').text()
+          const doc = new DOMParser().parseFromString(xml, 'application/xml')
+          const notes = [...doc.querySelectorAll('measure')].map(
+            (bar) => bar.getAttribute('number') + bar.querySelector('step').textContent,
+          )
+          return { reads, notes }
+        } catch (e) {
+          if (e.name !== 'AbortError') throw e
+          return { reads }
+        }
+      },
+      { interrupt, fingerprint },
+    )
   await page.goto(site)
   assert.deepEqual(await scan(true), { reads: [1, 2] })
   await page.reload()
@@ -202,3 +213,37 @@ test('reload resumes at the first unfinished PDF page and keeps every bar in ord
   assert.deepEqual(await scan(), { reads: [1, 2, 3], notes })
   await page.close()
 })
+
+test(
+  'a hidden scanner can rasterize the next PDF page without a screen repaint',
+  { timeout: 15000 },
+  async () => {
+    const page = await browser.newPage()
+    try {
+      const pdf = await page.pdf({ pageRanges: '1' })
+      const host = site.replace('127.0.0.1', 'localhost')
+      await page.goto(host + 'host.html')
+      const loaded = page.waitForEvent('framenavigated', (f) => f.url() === site + 'convert.html')
+      await page.evaluate((url) => {
+        const frame = document.createElement('iframe')
+        frame.src = url
+        frame.hidden = true
+        document.body.append(frame)
+      }, site + 'convert.html')
+      const frame = await loaded
+      const output = await frame.evaluate(async (bytes) => {
+        const { openPages } = await import('./pages.js')
+        const pages = await openPages(new File([new Uint8Array(bytes)], 'sheet.pdf'))
+        try {
+          const result = await pages.read(1)
+          return result.type
+        } finally {
+          pages.close()
+        }
+      }, Array.from(pdf))
+      assert.equal(output, 'image/png')
+    } finally {
+      await page.close()
+    }
+  },
+)
