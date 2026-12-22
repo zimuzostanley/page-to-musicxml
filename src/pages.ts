@@ -10,6 +10,7 @@ interface PDFDocument {
 }
 export interface Pages {
   count: number
+  fingerprint?: string
   read(index: number): Promise<Blob>
   close(): void
 }
@@ -54,8 +55,11 @@ export async function openPages(file: File): Promise<Pages> {
   const base = new URL('./lib/pdfjs-dist@6.4.299/', import.meta.url)
   const pdf = await import(new URL('build/pdf.min.mjs', base).href)
   pdf.GlobalWorkerOptions.workerSrc = new URL('build/pdf.worker.min.mjs', base).href
+  const data = new Uint8Array(await file.arrayBuffer())
+  const digest = await crypto.subtle.digest('SHA-256', data)
+  const fingerprint = Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, '0')).join('')
   const task = pdf.getDocument({
-    data: new Uint8Array(await file.arrayBuffer()),
+    data,
     wasmUrl: new URL('wasm/', base).href,
     isEvalSupported: false,
     useSystemFonts: true,
@@ -67,6 +71,7 @@ export async function openPages(file: File): Promise<Pages> {
   })
   return {
     count: doc.numPages,
+    fingerprint,
     close: () => {
       void doc.destroy()
     },

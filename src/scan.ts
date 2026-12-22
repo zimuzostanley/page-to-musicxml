@@ -94,7 +94,7 @@ first.oninput = () => {
   void showPage()
 }
 last.oninput = clearOutput
-cancel.onclick = () => run?.abort()
+cancel.onclick = () => run?.abort('cancel')
 element('form').onsubmit = async (event) => {
   event.preventDefault()
   const source = file.files?.[0]

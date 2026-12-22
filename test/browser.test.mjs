@@ -153,3 +153,52 @@ test('the offline converter reopens after the first install without copying inpu
     await context.close()
   }
 })
+
+test('reload resumes at the first unfinished PDF page and keeps every bar in order', async () => {
+  const page = await browser.newPage()
+  await page.route('**/omr-worker.js', (route) => route.fulfill({
+    contentType: 'text/javascript',
+    body: `onmessage = ({ data }) => {
+      if (data.type === 'init') return postMessage({ type: 'ready' })
+      const xml = '<score-partwise><part id="p"><measure><note><pitch><step>' +
+        ['C', 'D', 'E'][data.id - 1] +
+        '</step><octave>4</octave></pitch><duration>1</duration></note></measure></part></score-partwise>'
+      postMessage({ type: 'result', id: data.id, xml })
+    }`,
+  }))
+  const scan = async (interrupt = false, fingerprint = 'document-a') =>
+    page.evaluate(async ({ interrupt, fingerprint }) => {
+      const { scan } = await import('./reader.js')
+      const reads = []
+      const controller = new AbortController()
+      const pages = {
+        count: 3,
+        fingerprint,
+        async read(index) {
+          reads.push(index)
+          if (index === 2 && interrupt) controller.abort()
+          return new Blob(['page'])
+        },
+      }
+      try {
+        const score = await scan(pages, 1, 3, controller.signal, () => {})
+        const xml = await score.export('Test').text()
+        const doc = new DOMParser().parseFromString(xml, 'application/xml')
+        const notes = [...doc.querySelectorAll('measure')].map((bar) =>
+          bar.getAttribute('number') + bar.querySelector('step').textContent,
+        )
+        return { reads, notes }
+      } catch (e) {
+        if (e.name !== 'AbortError') throw e
+        return { reads }
+      }
+    }, { interrupt, fingerprint })
+  await page.goto(site)
+  assert.deepEqual(await scan(true), { reads: [1, 2] })
+  await page.reload()
+  const notes = ['1C', '2D', '3E']
+  assert.deepEqual(await scan(false, 'document-b'), { reads: [1, 2, 3], notes })
+  assert.deepEqual(await scan(), { reads: [2, 3], notes })
+  assert.deepEqual(await scan(), { reads: [1, 2, 3], notes })
+  await page.close()
+})

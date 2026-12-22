@@ -13,6 +13,9 @@ async function convert(source: File, port: MessagePort) {
     if (time) time.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
   }, 1000)
   const control = new AbortController()
+  port.onmessage = ({ data }) => {
+    if (data === 'cancel') control.abort('cancel')
+  }
   window.addEventListener('pagehide', () => control.abort(), { once: true })
   try {
     const pages = await openPages(source)

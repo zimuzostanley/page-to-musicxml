@@ -2,6 +2,8 @@
 
 Open a PDF or photo, choose the pages and save a standard MusicXML file. The scanner runs in the browser. It has no backend, accounts, analytics or score uploads. Browser storage keeps the reader and models where allowed. A first scan needs about 190 MB. Phones and tablets use a CPU worker for recognition so that WebGPU does not compete with screen rendering. Desktop browsers can use WebGPU with a WebAssembly fallback.
 
+For a multi-page PDF the scanner stores each recognized page temporarily in browser storage. Reopening the same PDF and page range can resume an interrupted read. Successful scans clear their checkpoints. Leftover pages expire after 24 hours and are removed on the next multi-page scan. If the browser refuses storage, recognition can continue in memory.
+
 Check the result against the original. Printed piano scores work best. The reader can miss entire staves, handwriting, tuplets, accidentals and fingerings, and infer a wrong meter. A consistent length does not guarantee a correct bar.
 
 ## Run locally

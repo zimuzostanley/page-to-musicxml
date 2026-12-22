@@ -1,3 +1,4 @@
+import { checkpoints } from './checkpoints.js'
 import type { Pages } from './pages.js'
 import { Score } from './score.js'
 
@@ -31,23 +32,42 @@ export async function scan(
   processor?: Processor,
 ) {
   signal.throwIfAborted()
-  const worker = new Worker('./omr-worker.js', { type: 'module' })
   const score = new Score()
-  const progress = new Map<string, number>()
+  const key = pages.fingerprint && to > from ? [pages.fingerprint, from, to].join('/') : undefined
+  const saved = key ? await checkpoints(key).catch(() => undefined) : undefined
+  let index = from
+  let worker: Worker | undefined
   try {
+    for (const previous of saved?.pages ?? []) {
+      if (previous.page !== index || index > to) break
+      score.append(previous.xml, index++)
+    }
+    signal.throwIfAborted()
+    if (index > to) return score
+    const reader = new Worker('./omr-worker.js', { type: 'module' })
+    worker = reader
+    const progress = new Map<string, number>()
     return await new Promise<Score>((resolve, reject) => {
-      let index = from
       signal.addEventListener('abort', () => reject(signal.reason), { once: true })
-      worker.onerror = () =>
+      reader.onerror = () =>
         reject(Error('Could not start the scanner. Check your connection and try again.'))
       const label = () => 'Reading page ' + index + ' of ' + to
       async function readPage() {
         status(label())
         const image = await (await pages.read(index)).arrayBuffer()
         signal.throwIfAborted()
-        worker.postMessage({ type: 'recognise', id: index, image }, [image])
+        reader.postMessage({ type: 'recognise', id: index, image }, [image])
       }
-      worker.onmessage = ({ data }: MessageEvent<Message>) => {
+      async function acceptPage(xml: string) {
+        score.append(xml, index)
+        // Commit each page before advancing. If storage is full, the current
+        // scan still finishes in memory and earlier checkpoints stay intact.
+        if (saved) await saved.save(index, xml).catch(() => {})
+        signal.throwIfAborted()
+        if (++index > to) resolve(score)
+        else await readPage()
+      }
+      reader.onmessage = ({ data }: MessageEvent<Message>) => {
         try {
           switch (data.type) {
             case 'progress': {
@@ -79,18 +99,20 @@ export async function scan(
             }
             case 'result':
               if (data.id !== index) throw Error('Unexpected page order. Try scanning a single page.')
-              score.append(data.xml, index)
-              if (++index > to) resolve(score)
-              else void readPage().catch(reject)
+              void acceptPage(data.xml).catch(reject)
           }
         } catch (error) {
           reject(error)
         }
       }
-      status('Starting scanner')
-      worker.postMessage(readerOptions(navigator, processor))
+      status(index === from ? 'Starting scanner' : 'Resuming page ' + index + ' of ' + to)
+      reader.postMessage(readerOptions(navigator, processor))
     })
   } finally {
-    worker.terminate()
+    worker?.terminate()
+    if (saved) {
+      if (index > to || (signal.aborted && signal.reason === 'cancel')) await saved.clear().catch(() => {})
+      saved.close()
+    }
   }
 }
