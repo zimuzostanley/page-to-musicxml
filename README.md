@@ -17,7 +17,7 @@ Open http://127.0.0.1:8000/ in a current browser. For the browser tests, install
 
 ## Converting a file from another site
 
-The independent file converter at convert.html accepts one browser File per frame. On load, post the PDF or image to the frame at its exact origin with one transferred MessagePort. The port acknowledges receipt with null and returns a MusicXML File or a DOMException. Remove the frame after conversion or to cancel. It accepts no URLs, callbacks or authentication. The progress display includes a link to the software's source. Allow scripts, same-origin storage for the converter, and new tabs for the source link. Use a separate origin for sandboxing.
+The independent file converter at convert.html accepts one browser File per frame. Use convert.html#cpu to require CPU recognition or convert.html#gpu to allow WebGPU on mobile too. GPU selection retains the reader’s CPU fallback and iOS memory limits. Both use the same offline cache. On load, post the PDF or image to the frame at its exact origin with one transferred MessagePort. The port acknowledges receipt with null and returns a MusicXML File or a DOMException. Remove the frame after conversion or to cancel. It accepts no URLs, callbacks or authentication. The progress display includes a link to the software's source. Allow scripts, same-origin storage for the converter, and new tabs for the source link. Use a separate origin for sandboxing.
 
 ## Software and models
 

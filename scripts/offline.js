@@ -31,7 +31,8 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const { request } = event
   if (request.method !== 'GET') return
-  const url = request.url === self.registration.scope ? self.registration.scope + 'index.html' : request.url
+  const path = request.url.split('#')[0]
+  const url = path === self.registration.scope ? self.registration.scope + 'index.html' : path
   if (!urls.has(url)) return
   event.respondWith(caches.open(current).then(async (cache) => (await cache.match(url)) ?? fetch(request)))
 })

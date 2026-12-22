@@ -18,12 +18,20 @@ async function convert(source: File, port: MessagePort) {
     const pages = await openPages(source)
     try {
       enableCache()
-      const score = await scan(pages, 1, pages.count, control.signal, (text, fraction) => {
-        if (state) state.textContent = text
-        if (!progress) return
-        if (fraction === undefined) progress.removeAttribute('value')
-        else progress.value = fraction
-      })
+      const processor = location.hash.slice(1)
+      const score = await scan(
+        pages,
+        1,
+        pages.count,
+        control.signal,
+        (text, fraction) => {
+          if (state) state.textContent = text
+          if (!progress) return
+          if (fraction === undefined) progress.removeAttribute('value')
+          else progress.value = fraction
+        },
+        processor === 'cpu' || processor === 'gpu' ? processor : undefined,
+      )
       const title = source.name.replace(/\.[^.]*$/, '') || 'Score'
       const xml = score.export(title)
       port.postMessage(new File([xml], title + '.musicxml', { type: xml.type }))

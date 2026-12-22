@@ -138,7 +138,17 @@ test('the offline converter reopens after the first install without copying inpu
     const next = await context.newPage()
     await next.goto(site)
     assert.equal(await next.title(), 'Page to MusicXML')
-    assert.equal(await next.evaluate(async () => (await fetch('./convert.html')).ok), true)
+    for (const mode of ['cpu', 'gpu']) {
+      const frame = await next.evaluateHandle((choice) => {
+        const child = document.createElement('iframe')
+        child.src = './convert.html#' + choice
+        document.body.append(child)
+        return child
+      }, mode)
+      const converter = await frame.asElement().contentFrame()
+      await converter.waitForSelector('#state', { timeout: 3000 })
+      assert.equal(await converter.title(), 'MusicXML converter')
+    }
   } finally {
     await context.close()
   }

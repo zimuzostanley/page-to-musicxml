@@ -26,3 +26,9 @@ test('desktop recognition can use WebGPU, including on a touchscreen PC', () => 
     assert.equal(options.ios, false)
   }
 })
+
+test('the processor choice overrides the default without dropping mobile memory safeguards', () => {
+  const ipad = { userAgent: devices['Desktop Safari'].userAgent, platform: 'MacIntel', maxTouchPoints: 5 }
+  assert.deepEqual(readerOptions(ipad, 'gpu'), { ...readerOptions(ipad), noGpu: false })
+  assert.equal(readerOptions({ ...ipad, maxTouchPoints: 0 }, 'cpu').noGpu, true)
+})

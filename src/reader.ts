@@ -11,10 +11,14 @@ type Message =
 
 type Device = Pick<Navigator, 'userAgent' | 'platform' | 'maxTouchPoints'>
 
-export function readerOptions({ userAgent, platform, maxTouchPoints }: Device) {
+type Processor = 'cpu' | 'gpu'
+
+export function readerOptions(device: Device, processor?: Processor) {
+  const { userAgent, platform, maxTouchPoints } = device
   const ios = /iPhone|iPad|iPod/.test(userAgent) || (platform === 'MacIntel' && maxTouchPoints > 1)
   // Even in a worker, WebGPU inference can compete with the phone's screen compositor.
-  const noGpu = ios || /Android|Mobile/i.test(userAgent)
+  const mobile = ios || /Android|Mobile/i.test(userAgent)
+  const noGpu = processor ? processor === 'cpu' : mobile
   return { type: 'init', lowMemory: true, oneByOne: true, ios, noGpu }
 }
 
@@ -24,6 +28,7 @@ export async function scan(
   to: number,
   signal: AbortSignal,
   status: (label: string, fraction?: number) => void,
+  processor?: Processor,
 ) {
   signal.throwIfAborted()
   const worker = new Worker('./omr-worker.js', { type: 'module' })
@@ -83,7 +88,7 @@ export async function scan(
         }
       }
       status('Starting scanner')
-      worker.postMessage(readerOptions(navigator))
+      worker.postMessage(readerOptions(navigator, processor))
     })
   } finally {
     worker.terminate()
