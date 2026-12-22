@@ -1,6 +1,6 @@
 # Page to MusicXML
 
-Open a PDF or photo, choose the pages and save a standard MusicXML file. The scanner runs in the browser. It has no backend, accounts, analytics or score uploads. Browser storage keeps the reader and models where allowed. A first scan needs about 190 MB. WebGPU can accelerate recognition on compatible devices. WebAssembly runs on the CPU.
+Open a PDF or photo, choose the pages and save a standard MusicXML file. The scanner runs in the browser. It has no backend, accounts, analytics or score uploads. Browser storage keeps the reader and models where allowed. A first scan needs about 190 MB. Phones and tablets use a CPU worker for recognition so that WebGPU does not compete with screen rendering. Desktop browsers can use WebGPU with a WebAssembly fallback.
 
 Check the result against the original. Printed piano scores work best. The reader can miss entire staves, handwriting, tuplets, accidentals and fingerings, and infer a wrong meter. A consistent length does not guarantee a correct bar.
 

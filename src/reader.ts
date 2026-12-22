@@ -9,6 +9,15 @@ type Message =
   | { type: 'error'; msg: string }
   | { type: 'log'; msg: string }
 
+type Device = Pick<Navigator, 'userAgent' | 'platform' | 'maxTouchPoints'>
+
+export function readerOptions({ userAgent, platform, maxTouchPoints }: Device) {
+  const ios = /iPhone|iPad|iPod/.test(userAgent) || (platform === 'MacIntel' && maxTouchPoints > 1)
+  // Even in a worker, WebGPU inference can compete with the phone's screen compositor.
+  const noGpu = ios || /Android|Mobile/i.test(userAgent)
+  return { type: 'init', lowMemory: true, oneByOne: true, ios, noGpu }
+}
+
 export async function scan(
   pages: Pages,
   from: number,
@@ -74,10 +83,7 @@ export async function scan(
         }
       }
       status('Starting scanner')
-      const ios =
-        /iPhone|iPad|iPod/.test(navigator.userAgent) ||
-        (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
-      worker.postMessage({ type: 'init', lowMemory: true, oneByOne: true, ios })
+      worker.postMessage(readerOptions(navigator))
     })
   } finally {
     worker.terminate()
