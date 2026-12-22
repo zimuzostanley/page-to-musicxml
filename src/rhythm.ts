@@ -367,6 +367,7 @@ function readRows(ink: Ink) {
 
 // A rhythm exercise has no pitch reference. MusicXML's display position is
 // purely graphical. Mark the inferred meter as such rather than printing it.
+// With percussion clef, MusicXML uses treble-clef coordinates. E4 is the first line.
 const typeByDuration = new Map([
   [1, '16th'],
   [2, 'eighth'],
@@ -403,7 +404,7 @@ export function rhythmXML(ink: Ink): string | undefined {
         bar
           .map(
             (d) =>
-              '<note><unpitched><display-step>B</display-step><display-octave>4</display-octave></unpitched><duration>' +
+              '<note><unpitched><display-step>E</display-step><display-octave>4</display-octave></unpitched><duration>' +
               d +
               '</duration><type>' +
               typeByDuration.get(d) +

@@ -383,6 +383,9 @@ test('retry keeps pitched music, isolates rhythm recovery and refuses uneven or 
               issues: score.issues,
               durations: Array.from(doc.querySelectorAll('duration'), (d) => Number(d.textContent)),
               unpitched: doc.querySelectorAll('unpitched').length,
+              onLine:
+                doc.querySelectorAll('unpitched > display-step').length > 0 &&
+                [...doc.querySelectorAll('unpitched')].every((note) => note.textContent === 'E4'),
               pitched: doc.querySelectorAll('pitch').length,
               bars: score.bars,
             }
@@ -404,6 +407,7 @@ test('retry keeps pitched music, isolates rhythm recovery and refuses uneven or 
     assert.equal(rhythm.bars, 2, JSON.stringify(rhythm))
     assert.equal(rhythm.pitched, 0)
     assert.equal(rhythm.unpitched, 8)
+    assert.equal(rhythm.onLine, true)
     assert.deepEqual(rhythm.durations, [3, 1, 4, 4, 3, 1, 4, 4])
     assert.match(rhythm.issues.join(' '), /Rhythm only/)
     for (const mode of ['uneven', 'blank']) assert.match((await read(mode)).error, /Could not read/)
