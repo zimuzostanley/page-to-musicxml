@@ -205,33 +205,45 @@ function beams(ink: Ink, a: Stem, b: Stem) {
   const r = (a.r + b.r) / 2
   const span = b.end - a.end
   if (a.open || b.open || span < 1.6 * r || span > 16 * r || Math.abs(a.top - b.top) > 3 * r) return
-  function support(offset: number, start: number, stop: number) {
+  // Measure the ink across a narrow strip. A thin ruling can be dark
+  // enough at its center to look like a beam when sampled at just one pixel.
+  function support(offset: number, rise: number, start: number, stop: number) {
     let hits = 0
     for (let i = 0; i < 24; i++) {
       const t = start + ((stop - start) * i) / 23
       const x = a.end + span * t
-      const y = a.top + (b.top - a.top) * t + a.direction * offset
-      if (Math.max(sample(ink, x, y), sample(ink, x, y - r * 0.16), sample(ink, x, y + r * 0.16)) >= 50)
-        hits++
+      const y = a.top + (b.top - a.top) * t + a.direction * (offset + rise * t)
+      const center = sample(ink, x, y)
+      const edge = Math.max(sample(ink, x, y - r * 0.16), sample(ink, x, y + r * 0.16))
+      if ((center + edge) / 2 >= 50) hits++
     }
     return hits / 24
   }
-  let first = -Infinity,
-    level = 0
-  for (let d = -r; d <= r; d += Math.max(1, r / 8)) {
-    const hits = support(d, 0.14, 0.86)
-    if (hits > first) {
-      first = hits
-      level = d
+  // The stem detector can follow a ruling past a beam at one end.
+  // Fit both ends independently, preferring the stem-tip alignment for equal support.
+  let first = 0,
+    level = 0,
+    rise = 0
+  const step = Math.max(1, r / 6)
+  for (let delta = 0; delta <= 2 * r && first < 1; delta += step) {
+    for (const slope of delta ? [-delta, delta] : [0]) {
+      for (let d = Math.max(-r, -r - slope); d <= Math.min(1.5 * r, 1.5 * r - slope); d += step) {
+        const hits = support(d, slope, 0.14, 0.86)
+        if (hits > first) {
+          first = hits
+          level = d
+          rise = slope
+        }
+      }
     }
   }
   if (first < 0.6) return
   // A ruled line extends in both directions past the stems.
-  if (support(level, -0.75, -0.15) > 0.4 && support(level, 1.15, 1.75) > 0.4) return
+  if (support(level, rise, -0.75, -0.15) > 0.4 && support(level, rise, 1.15, 1.75) > 0.4) return
   function second(start: number, stop: number) {
     let gap = false
     for (let d = level; d <= level + 3 * r; d += Math.max(1, r / 7)) {
-      const hits = support(d, start, stop)
+      const hits = support(d, rise, start, stop)
       if (hits < 0.22) gap = true
       if (gap && hits > 0.6) return true
     }
@@ -268,8 +280,8 @@ function augmentation(ink: Ink, { x, y, r }: Stem) {
   const w = ink.width
   const left = Math.max(0, Math.floor(x + 1.3 * r)),
     right = Math.min(w - 1, Math.ceil(x + 4.4 * r))
-  const top = Math.max(0, Math.floor(y - 1.6 * r)),
-    bottom = Math.min(ink.height - 1, Math.ceil(y + 1.6 * r))
+  const top = Math.max(0, Math.floor(y - 2 * r)),
+    bottom = Math.min(ink.height - 1, Math.ceil(y + 2 * r))
   for (let v = top; v <= bottom; v++)
     for (let u = left; u <= right; u++) {
       const start = v * w + u
@@ -300,7 +312,9 @@ function augmentation(ink: Ink, { x, y, r }: Stem) {
         dy = Math.abs((minY + maxY) / 2 - y) / r
       const width = maxX - minX + 1,
         height = maxY - minY + 1
-      if (dx < 1.8 || dx > 3.8 || dy > 1.05 || Math.max(width, height) > 1.1 * r) continue
+      // Use the distance to the usual dot position. An off-center mark
+      // is plausible close to the head, less so farther out on a diagonal.
+      if (dx < 1.8 || Math.hypot(dx - 2, dy) > 1.5 || Math.max(width, height) > 1.15 * r) continue
       if (
         Math.min(width, height) > 0.2 * r &&
         queue.length > 0.09 * r * r &&

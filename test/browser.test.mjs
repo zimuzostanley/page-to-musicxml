@@ -445,3 +445,50 @@ test('published credits link to the license, source archives and each local noti
     await page.close()
   }
 })
+
+test('rhythm survives resizing, uneven stem tips and faint notebook lines', async () => {
+  const page = await browser.newPage()
+  try {
+    await page.goto(site + 'host.html')
+    const readings = await page.evaluate(async () => {
+      const { contrast, rhythmXML } = await import('./rhythm.js')
+      return [1, 1.5, 2].map((scale) => {
+        const w = 800 * scale,
+          h = 200 * scale
+        const canvas = new OffscreenCanvas(w, h)
+        const c = canvas.getContext('2d')
+        c.scale(scale, scale)
+        c.fillStyle = '#fff'
+        c.fillRect(0, 0, 800, 200)
+        c.fillStyle = '#bbb'
+        // A gray rule crosses the last two stems and continues through the barline.
+        c.fillRect(185, 55, 282, 1)
+        c.fillStyle = '#333'
+        c.fillRect(398, 20, 4, 146)
+        for (const shift of [0, 400]) {
+          for (const offset of [55, 145, 235, 325]) {
+            const x = shift + offset
+            c.beginPath()
+            c.ellipse(x, 130, 12, 9, -0.2, 0, Math.PI * 2)
+            c.fill()
+            const top = offset === 55 ? 44 : 55
+            c.fillRect(x + 9, top, 3, 130 - top)
+          }
+          // The first stem extends one head radius beyond the beam.
+          c.fillRect(shift + 64, 55, 93, 5)
+          c.fillRect(shift + 115, 72, 42, 5)
+          c.beginPath()
+          c.arc(shift + 76, 141, 3, 0, Math.PI * 2)
+          c.fill()
+        }
+        const pixels = c.getImageData(0, 0, w, h).data
+        const gray = Uint8Array.from({ length: w * h }, (_, i) => pixels[i * 4])
+        const xml = rhythmXML(contrast(gray, w, h))
+        return [...(xml ?? '').matchAll(/<duration>(\d+)<\/duration>/g)].map((m) => Number(m[1]))
+      })
+    })
+    for (const result of readings) assert.deepEqual(result, [3, 1, 4, 4, 3, 1, 4, 4])
+  } finally {
+    await page.close()
+  }
+})
