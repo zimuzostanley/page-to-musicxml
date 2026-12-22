@@ -6,6 +6,12 @@ import { scan } from './reader.js'
 async function convert(source: File, port: MessagePort) {
   const state = document.querySelector('p')
   const progress = document.querySelector('progress')
+  const time = document.querySelector('time')
+  const started = performance.now()
+  const timer = window.setInterval(() => {
+    const seconds = Math.floor((performance.now() - started) / 1000)
+    if (time) time.textContent = Math.floor(seconds / 60) + ':' + String(seconds % 60).padStart(2, '0')
+  }, 1000)
   const control = new AbortController()
   window.addEventListener('pagehide', () => control.abort(), { once: true })
   try {
@@ -25,10 +31,13 @@ async function convert(source: File, port: MessagePort) {
       pages.close()
     }
   } catch (e) {
+    const message = e instanceof Error ? e.message : 'Could not read this page.'
+    const offline = /failed to fetch|networkerror|module script/i.test(message)
     port.postMessage(
-      new DOMException(e instanceof Error ? e.message : 'Could not read this page.', 'DataError'),
+      new DOMException(offline ? 'Connect to finish downloading the scanner.' : message, 'DataError'),
     )
   } finally {
+    clearInterval(timer)
     port.close()
   }
 }

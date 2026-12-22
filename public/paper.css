@@ -162,8 +162,35 @@ body.compact {
   color: var(--soft);
   font-size: 0.875rem;
 }
-.compact p {
-  margin: 0 0 10px;
+.reading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+.reading time {
+  font-size: 0.8125rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--soft);
+}
+.reading p {
+  margin: 0;
+}
+.compact progress {
+  accent-color: light-dark(#bb4217, #ff9569);
+  height: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+  progress:indeterminate {
+    appearance: none;
+    background: var(--edge);
+    border: none;
+    border-radius: 3px;
+  }
+  progress:indeterminate::-webkit-progress-bar {
+    background: var(--edge);
+  }
 }
 .compact a {
   display: inline-block;

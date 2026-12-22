@@ -16,6 +16,7 @@ export async function scan(
   signal: AbortSignal,
   status: (label: string, fraction?: number) => void,
 ) {
+  signal.throwIfAborted()
   const worker = new Worker('./omr-worker.js', { type: 'module' })
   const score = new Score()
   const progress = new Map<string, number>()
@@ -37,12 +38,12 @@ export async function scan(
           switch (data.type) {
             case 'progress': {
               if (data.stage === 'retry') {
-                status('Retrying download…')
+                status('Retrying download')
                 break
               }
               progress.set(data.name, data.loaded)
               const fraction = Array.from(progress.values()).reduce((a, b) => a + b, 0) / data.total
-              status('Downloading scanner ' + Math.round(fraction * 100) + '%', fraction)
+              status('Downloading models ' + Math.round(fraction * 100) + '%', fraction)
               break
             }
             case 'ready':
@@ -72,7 +73,7 @@ export async function scan(
           reject(error)
         }
       }
-      status('Starting scanner…')
+      status('Starting scanner')
       const ios =
         /iPhone|iPad|iPod/.test(navigator.userAgent) ||
         (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)

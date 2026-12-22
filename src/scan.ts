@@ -65,7 +65,7 @@ file.onchange = async () => {
   const source = file.files?.[0]
   if (!source) return
   file.disabled = true
-  state.textContent = 'Opening…'
+  state.textContent = 'Opening file'
   try {
     pages = await openPages(source)
     first.max = last.max = String(pages.count)

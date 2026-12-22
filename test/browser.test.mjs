@@ -107,3 +107,39 @@ test('the embedded converter accepts only a local file and answers on the suppli
   assert.deepEqual(values, ['received', 'DataError'])
   await page.close()
 })
+
+test('the offline converter reopens after the first install without copying input files into the cache', async () => {
+  const context = await browser.newContext()
+  try {
+    const page = await context.newPage()
+    await page.goto(site)
+    const keys = await page.evaluate(async () => {
+      const registration = await navigator.serviceWorker.register('./offline.js')
+      const worker = registration.installing
+      if (worker) {
+        await new Promise((resolve, reject) => {
+          worker.onstatechange = () => {
+            if (worker.state === 'activated') resolve()
+            if (worker.state === 'redundant') reject(Error('Install failed'))
+          }
+        })
+      }
+      const name = (await caches.keys()).find((name) => name.startsWith('page-to-musicxml-static-'))
+      return (await (await caches.open(name)).keys()).map((req) => req.url)
+    })
+    assert.ok(keys.includes(site + 'convert.html'))
+    assert.ok(keys.includes(site + 'omr/partsong_omr.wasm'))
+    assert.equal(
+      keys.some((key) => key.includes('/models/') || key.startsWith('blob:')),
+      false,
+    )
+    await page.close()
+    await context.setOffline(true)
+    const next = await context.newPage()
+    await next.goto(site)
+    assert.equal(await next.title(), 'Page to MusicXML')
+    assert.equal(await next.evaluate(async () => (await fetch('./convert.html')).ok), true)
+  } finally {
+    await context.close()
+  }
+})
