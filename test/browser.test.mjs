@@ -1,10 +1,12 @@
 import assert from 'node:assert/strict'
 import { after, before, test } from 'node:test'
 import { createServer } from 'node:http'
-import { readFile } from 'node:fs/promises'
+import { createReadStream } from 'node:fs'
+import { stat, readFile } from 'node:fs/promises'
 import { chromium } from 'playwright'
 
 let browser, server, site
+const modelRequests = []
 before(async () => {
   server = createServer(async (req, res) => {
     const name = new URL(req.url, 'http://localhost').pathname.slice(1) || 'index.html'
@@ -14,10 +16,21 @@ before(async () => {
       return
     }
     try {
-      const body = await readFile(new URL('../dist/' + name, import.meta.url))
+      const file = new URL('../dist/' + name, import.meta.url)
+      if (name.startsWith('models/')) {
+        const { size } = await stat(file)
+        const match = /^bytes=(\d+)-(\d+)$/.exec(req.headers.range ?? '')
+        const start = match ? Number(match[1]) : 0
+        const end = match ? Number(match[2]) : size - 1
+        modelRequests.push({ name, start, end })
+        if (match) res.writeHead(206, { 'Content-Range': 'bytes ' + start + '-' + end + '/' + size })
+        createReadStream(file, { start, end }).pipe(res)
+        return
+      }
+      const body = await readFile(file)
       res.setHeader(
         'Content-Type',
-        { js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', html: 'text/html' }[
+        { js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', wasm: 'application/wasm', html: 'text/html' }[
           name.split('.').at(-1)
         ] ?? 'application/octet-stream',
       )
@@ -247,3 +260,48 @@ test(
     }
   },
 )
+
+test('a second reader loads models from storage and repairs only a missing chunk', { timeout: 60000 }, async () => {
+  const context = await browser.newContext()
+  async function start() {
+    const page = await context.newPage()
+    await page.goto(site)
+    const messages = await page.evaluate(async () => {
+      const { scan } = await import('./reader.js')
+      const log = []
+      // Stop once the real reader has finished loading, before inference begins.
+      const pages = { read() { throw Error('ready') } }
+      try {
+        await scan(pages, 1, 1, new AbortController().signal, (text) => log.push(text), 'cpu')
+      } catch (e) {
+        if (e.message !== 'ready') throw e
+      }
+      return log
+    })
+    assert.equal(messages.at(-1), 'Reading page 1 of 1')
+    return { page, messages }
+  }
+  try {
+    modelRequests.length = 0
+    const cold = await start()
+    assert.ok(modelRequests.length > 5)
+    const first = modelRequests[0]
+    await cold.page.close()
+    modelRequests.length = 0
+    const warm = await start()
+    assert.deepEqual(modelRequests, [])
+    assert.ok(warm.messages.includes('Loading models 100%'))
+    assert.ok(warm.messages.every((text) => !/download/i.test(text)))
+    await warm.page.evaluate(async (name) => {
+      for (const id of await caches.keys()) {
+        if (await (await caches.open(id)).delete(name + '?piece=0')) return
+      }
+      throw Error('Missing cached model')
+    }, first.name)
+    await warm.page.close()
+    await start()
+    assert.deepEqual(modelRequests, [first])
+  } finally {
+    await context.close()
+  }
+})

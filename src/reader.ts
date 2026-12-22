@@ -77,7 +77,8 @@ export async function scan(
               }
               progress.set(data.name, data.loaded)
               const fraction = Array.from(progress.values()).reduce((a, b) => a + b, 0) / data.total
-              status('Downloading models ' + Math.round(fraction * 100) + '%', fraction)
+              // The worker reports progress for both cached chunks and network transfers.
+              status('Loading models ' + Math.round(fraction * 100) + '%', fraction)
               break
             }
             case 'ready':
