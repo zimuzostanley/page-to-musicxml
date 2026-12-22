@@ -30,9 +30,13 @@ before(async () => {
       const body = await readFile(file)
       res.setHeader(
         'Content-Type',
-        { js: 'text/javascript', mjs: 'text/javascript', css: 'text/css', wasm: 'application/wasm', html: 'text/html' }[
-          name.split('.').at(-1)
-        ] ?? 'application/octet-stream',
+        {
+          js: 'text/javascript',
+          mjs: 'text/javascript',
+          css: 'text/css',
+          wasm: 'application/wasm',
+          html: 'text/html',
+        }[name.split('.').at(-1)] ?? 'application/octet-stream',
       )
       res.end(body)
     } catch {
@@ -261,47 +265,179 @@ test(
   },
 )
 
-test('a second reader loads models from storage and repairs only a missing chunk', { timeout: 60000 }, async () => {
-  const context = await browser.newContext()
-  async function start() {
-    const page = await context.newPage()
-    await page.goto(site)
-    const messages = await page.evaluate(async () => {
-      const { scan } = await import('./reader.js')
-      const log = []
-      // Stop once the real reader has finished loading, before inference begins.
-      const pages = { read() { throw Error('ready') } }
-      try {
-        await scan(pages, 1, 1, new AbortController().signal, (text) => log.push(text), 'cpu')
-      } catch (e) {
-        if (e.message !== 'ready') throw e
-      }
-      return log
-    })
-    assert.equal(messages.at(-1), 'Reading page 1 of 1')
-    return { page, messages }
-  }
+test(
+  'a second reader loads models from storage and repairs only a missing chunk',
+  { timeout: 60000 },
+  async () => {
+    const context = await browser.newContext()
+    async function start() {
+      const page = await context.newPage()
+      await page.goto(site)
+      const messages = await page.evaluate(async () => {
+        const { scan } = await import('./reader.js')
+        const log = []
+        // Stop once the real reader has finished loading, before inference begins.
+        const pages = {
+          read() {
+            throw Error('ready')
+          },
+        }
+        try {
+          await scan(pages, 1, 1, new AbortController().signal, (text) => log.push(text), 'cpu')
+        } catch (e) {
+          if (e.message !== 'ready') throw e
+        }
+        return log
+      })
+      assert.equal(messages.at(-1), 'Reading page 1 of 1')
+      return { page, messages }
+    }
+    try {
+      modelRequests.length = 0
+      const cold = await start()
+      assert.ok(modelRequests.length > 5)
+      const first = modelRequests[0]
+      await cold.page.close()
+      modelRequests.length = 0
+      const warm = await start()
+      assert.deepEqual(modelRequests, [])
+      assert.ok(warm.messages.includes('Loading models 100%'))
+      assert.ok(warm.messages.every((text) => !/download/i.test(text)))
+      await warm.page.evaluate(async (name) => {
+        for (const id of await caches.keys()) {
+          if (await (await caches.open(id)).delete(name + '?piece=0')) return
+        }
+        throw Error('Missing cached model')
+      }, first.name)
+      await warm.page.close()
+      await start()
+      assert.deepEqual(modelRequests, [first])
+    } finally {
+      await context.close()
+    }
+  },
+)
+
+test('retry keeps pitched music, isolates rhythm recovery and refuses uneven or empty pages', async () => {
+  const page = await browser.newPage()
   try {
-    modelRequests.length = 0
-    const cold = await start()
-    assert.ok(modelRequests.length > 5)
-    const first = modelRequests[0]
-    await cold.page.close()
-    modelRequests.length = 0
-    const warm = await start()
-    assert.deepEqual(modelRequests, [])
-    assert.ok(warm.messages.includes('Loading models 100%'))
-    assert.ok(warm.messages.every((text) => !/download/i.test(text)))
-    await warm.page.evaluate(async (name) => {
-      for (const id of await caches.keys()) {
-        if (await (await caches.open(id)).delete(name + '?piece=0')) return
-      }
-      throw Error('Missing cached model')
-    }, first.name)
-    await warm.page.close()
-    await start()
-    assert.deepEqual(modelRequests, [first])
+    await page.goto(site + 'host.html')
+    const read = async (mode, count = 1) => {
+      await page.route('**/omr-worker.js', (route) =>
+        route.fulfill({
+          contentType: 'text/javascript',
+          body: `
+   let attempts=0
+   onmessage=({data})=>{
+     if(data.type==='init') return postMessage({type:'ready'})
+     const mode=${JSON.stringify(mode)}
+     attempts++
+     if(mode==='first'||(mode==='second'&&attempts===2)){
+       postMessage({type:'result',id:data.id,xml:'<score-partwise><part id="P1"><measure><note><pitch><step>D</step><octave>4</octave></pitch><duration>1</duration></note></measure></part></score-partwise>'})
+     }else postMessage({type:'error',msg:'No staffs found'})
+   }`,
+        }),
+      )
+      return page.evaluate(
+        async ({ mode, count }) => {
+          const { scan } = await import('./reader.js')
+          const image = new OffscreenCanvas(800, 200),
+            ctx = image.getContext('2d')
+          ctx.fillStyle = 'white'
+          ctx.fillRect(0, 0, 800, 200)
+          ctx.fillStyle = 'black'
+          function head(x, y = 132) {
+            ctx.beginPath()
+            ctx.ellipse(x, y, 12, 9, -0.25, 0, Math.PI * 2)
+            ctx.fill()
+            ctx.fillRect(x + 9, 50, 3, y - 50)
+          }
+          if (mode !== 'blank') {
+            for (const x of [65, 155, 245, 335, 465, 555, 645, 735]) head(x)
+            ctx.fillRect(399, 30, 4, 137)
+            if (mode === 'uneven') ctx.fillRect(474, 50, 93, 6)
+            if (mode === 'beams') {
+              for (const x of [65, 465]) {
+                ctx.fillRect(x + 9, 50, 93, 6)
+                ctx.fillRect(x + 62, 65, 40, 5)
+                ctx.beginPath()
+                ctx.arc(x + 25, 132, 3.5, 0, Math.PI * 2)
+                ctx.fill()
+              }
+            }
+          }
+          const blob = await image.convertToBlob()
+          const status = []
+          try {
+            const score = await scan(
+              { count, read: async () => blob },
+              1,
+              count,
+              new AbortController().signal,
+              (label) => status.push(label),
+            )
+            const xml = await score.export('Example').text()
+            const doc = new DOMParser().parseFromString(xml, 'application/xml')
+            return {
+              status,
+              issues: score.issues,
+              durations: Array.from(doc.querySelectorAll('duration'), (d) => Number(d.textContent)),
+              unpitched: doc.querySelectorAll('unpitched').length,
+              pitched: doc.querySelectorAll('pitch').length,
+              bars: score.bars,
+            }
+          } catch (e) {
+            return { status, error: e.message }
+          }
+        },
+        { mode, count },
+      )
+    }
+    const first = await read('first')
+    assert.equal(first.pitched, 1)
+    assert.ok(!first.status.some((s) => /contrast|rhythm/.test(s)))
+    const second = await read('second')
+    assert.equal(second.pitched, 1)
+    assert.ok(second.status.includes('Retrying page 1'))
+    assert.ok(!second.status.includes('Checking rhythm'))
+    const rhythm = await read('beams')
+    assert.equal(rhythm.bars, 2, JSON.stringify(rhythm))
+    assert.equal(rhythm.pitched, 0)
+    assert.equal(rhythm.unpitched, 8)
+    assert.deepEqual(rhythm.durations, [3, 1, 4, 4, 3, 1, 4, 4])
+    assert.match(rhythm.issues.join(' '), /Rhythm only/)
+    for (const mode of ['uneven', 'blank']) assert.match((await read(mode)).error, /Could not read/)
+    const multi = await read('beams', 2)
+    assert.ok(!multi.status.includes('Checking rhythm'))
+    assert.match(multi.error, /Could not read/)
   } finally {
-    await context.close()
+    await page.close()
+  }
+})
+
+test('published credits link to the license, source archives and each local notice', async () => {
+  const page = await browser.newPage()
+  try {
+    await page.goto(site + 'credits.html')
+    const urls = await page
+      .locator('a')
+      .evaluateAll((links) =>
+        links.map((link) => link.href).filter((url) => url.startsWith(location.origin + '/')),
+      )
+    for (const name of [
+      'LICENSE',
+      'sources/scanner.zip',
+      'sources/reader.zip',
+      'reader-notices.txt',
+      'sources/LICENSE_WEIGHTS.md',
+    ])
+      assert.ok(urls.includes(site + name), name)
+    for (const url of urls) {
+      const response = await page.request.get(url)
+      assert.ok(response.ok(), url)
+      assert.ok((await response.body()).length > 0, url)
+    }
+  } finally {
+    await page.close()
   }
 })

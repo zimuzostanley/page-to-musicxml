@@ -6,6 +6,14 @@ For a multi-page PDF the scanner stores each recognized page temporarily in brow
 
 Check the result against the original. Printed piano scores work best. The reader can miss entire staves, handwriting, tuplets, accidentals and fingerings, and infer a wrong meter. A consistent length does not guarantee a correct bar.
 
+## When the reader finds no music
+
+A page with no staff or no pitches gets one contrast-adjusted retry with the same initialized reader. A successful pitched result always takes priority. Network and storage errors do not trigger image processing.
+
+For a single-page document, if neither pass finds a staff, a second worker checks for simple rows of stemmed rhythm notation. It looks for noteheads, attached stems, beams, detached dots and barlines. It requires at least one internal barline, three attacks per bar and equal bar totals. It can decline a playable exercise, and matching totals cannot prove the reading is right. Separate flags, rests, tuplets, mixed notation and handwritten meter digits are outside its scope.
+
+This fallback writes unpitched MusicXML with a hidden meter inferred from duration totals. It never supplies note names. Check the rhythm and meter before practising. The page remains local.
+
 ## Run locally
 
 Use Node 22 and Python 3.10 or newer.
@@ -27,4 +35,4 @@ The scanner is released under AGPL-3.0-only, without warranty. See LICENSE and p
 
 homr model weights by the homr contributors, https://github.com/liebharc/homr, licensed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Models are served unchanged.
 
-scripts/assets.json pins URLs and SHA-256 digests. The build includes the scanner and reader source archives in dist/sources. The reader source includes Cargo manifests, locks and the Partsong build script. To rebuild the WebAssembly, follow the toolchain versions at the top of partsong/scripts/build-omr.sh, create partsong/omr and run that script. Cargo resolves homr-rs at the pinned revision. Its source is included in the sibling homr-rs directory. The PDF reader here uses Mozilla PDF.js. The Partsong PDF binary is not distributed.
+scripts/assets.json pins URLs and SHA-256 digests. The build includes the scanner and reader source archives in dist/sources. The reader source includes Cargo manifests, locks and the Partsong build script. To rebuild the WebAssembly, follow the toolchain versions at the top of partsong/scripts/build-omr.sh, create partsong/omr and run that script. Cargo resolves homr-rs at the pinned revision. Its source is included in the sibling homr-rs directory. Keep public/reader-notices.txt in sync with the Cargo lock and decoder notice when updating the reader. The PDF reader here uses Mozilla PDF.js. The Partsong PDF binary is not distributed.

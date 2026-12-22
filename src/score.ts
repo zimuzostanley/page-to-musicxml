@@ -69,8 +69,14 @@ export class Score {
     const current = new DOMParser().parseFromString(xml, 'application/xml')
     const root = current.documentElement
     const parts = Array.from(root.querySelectorAll(':scope > part'))
-    if (root.localName !== 'score-partwise' || !parts.length || !root.querySelector('note > pitch'))
+    if (
+      root.localName !== 'score-partwise' ||
+      !parts.length ||
+      !root.querySelector('note > pitch, note > unpitched')
+    )
       throw Error('No readable music on page ' + page + '. Try a clearer image or scan a smaller range.')
+    if (root.querySelector('note > unpitched') && !root.querySelector('note > pitch'))
+      this.issues.push('Rhythm only. Check the timing and inferred meter.')
     const layout = JSON.stringify(
       parts.map((part) => [
         part.id,
