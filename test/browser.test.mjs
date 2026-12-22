@@ -1,0 +1,109 @@
+import assert from 'node:assert/strict'
+import { after, before, test } from 'node:test'
+import { createServer } from 'node:http'
+import { readFile } from 'node:fs/promises'
+import { chromium } from 'playwright'
+
+let browser, server, site
+before(async () => {
+  server = createServer(async (req, res) => {
+    const name = new URL(req.url, 'http://localhost').pathname.slice(1) || 'index.html'
+    try {
+      const body = await readFile(new URL('../dist/' + name, import.meta.url))
+      res.setHeader(
+        'Content-Type',
+        { js: 'text/javascript', css: 'text/css', html: 'text/html' }[name.split('.').at(-1)] ??
+          'application/octet-stream',
+      )
+      res.end(body)
+    } catch {
+      res.writeHead(404).end()
+    }
+  })
+  await new Promise((done) => server.listen(0, '127.0.0.1', done))
+  site = 'http://127.0.0.1:' + server.address().port + '/'
+  browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE })
+})
+after(async () => {
+  await browser?.close()
+  server?.close()
+})
+
+test('multi-page output keeps durations, bar numbers and staff changes honest', async () => {
+  const page = await browser.newPage()
+  await page.goto(site)
+  const result = await page.evaluate(async () => {
+    const { Score } = await import('./score.js')
+    const xml = (staves, duration) =>
+      '<score-partwise><work><work-title/></work><part id="P1"><measure number="1"><attributes><divisions>2</divisions><staves>' +
+      staves +
+      '</staves><time><beats>4</beats><beat-type>4</beat-type></time></attributes><note><pitch><step>C</step><octave>4</octave></pitch><duration>' +
+      duration +
+      '</duration></note></measure></part></score-partwise>'
+    const score = new Score()
+    score.append(xml(2, 8), 1)
+    score.append(xml(2, 10), 2)
+    const failures = []
+    for (const content of [xml(1, 8), '<invalid>', '<score-partwise/>']) {
+      try {
+        score.append(content, 3)
+      } catch (e) {
+        failures.push(e.message)
+      }
+    }
+    const text = await score.export('A & B').text()
+    return { bars: score.bars, failures, issues: score.issues, text }
+  })
+  assert.equal(result.bars, 2)
+  assert.equal(result.failures.length, 3)
+  assert.equal(result.issues.length, 1)
+  assert.match(result.issues[0], /bar 2/)
+  assert.match(result.text, /A &amp; B/)
+  assert.match(result.text, /measure number="2".+<duration>10/)
+  await page.close()
+})
+
+test('no model loads before scanning, unreadable images can be replaced', async () => {
+  const page = await browser.newPage({ viewport: { width: 320, height: 640 } })
+  const requests = []
+  page.on('request', (r) => requests.push(r.url()))
+  await page.goto(site)
+  await page.setInputFiles('#file', {
+    name: 'bad.jpg',
+    mimeType: 'image/jpeg',
+    buffer: Buffer.from('invalid'),
+  })
+  await page.waitForFunction(() => document.querySelector('#state').textContent.includes('JPEG'))
+  assert.equal(await page.locator('#file').inputValue(), '')
+  assert.equal(await page.evaluate(() => document.body.scrollWidth <= innerWidth), true)
+  assert.equal(
+    requests.some((url) => url.includes('/models/')),
+    false,
+  )
+  await page.close()
+})
+
+test('the embedded converter accepts only a local file and answers on the supplied port', async () => {
+  const page = await browser.newPage()
+  await page.goto(site)
+  const values = await page.evaluate(async () => {
+    const frame = document.createElement('iframe')
+    frame.src = './convert.html'
+    const loaded = new Promise((resolve) => (frame.onload = resolve))
+    document.body.append(frame)
+    await loaded
+    const { port1, port2 } = new MessageChannel()
+    const events = []
+    const finished = new Promise((resolve) => {
+      port1.onmessage = ({ data }) => {
+        events.push(data === null ? 'received' : data.name)
+        if (events.length === 2) resolve(events)
+      }
+    })
+    frame.contentWindow.postMessage('https://invalid.example/', location.origin)
+    frame.contentWindow.postMessage(new File([''], 'bad.txt'), location.origin, [port2])
+    return finished
+  })
+  assert.deepEqual(values, ['received', 'DataError'])
+  await page.close()
+})

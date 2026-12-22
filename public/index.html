@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; worker-src 'self' blob:; img-src 'self' blob: data:; connect-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:,">
+<title>Page to MusicXML</title><link rel="stylesheet" href="paper.css">
+<script type="module" src="scan.js"></script></head>
+<body>
+<main>
+<header><svg aria-hidden="true" viewBox="0 0 60 50" width="60" height="50" fill="none" stroke="currentColor">
+<path stroke-width="1.25" d="M0 11h58M0 18h58M0 25h58M0 32h58M0 39h58"/>
+<g stroke="none" fill="currentColor"><ellipse rx="6" ry="4" transform="translate(14 36) rotate(-24)"/><ellipse rx="6" ry="4" transform="translate(38 29) rotate(-24)"/><path d="M18 36V9l24-7v27h-2V9l-20 6v21z"/></g></svg>
+<h1>Page to MusicXML</h1></header>
+<form id="form">
+<label class="open" id="open"><input type="file" id="file" accept="image/*,application/pdf,.pdf,.heic,.heif" required><span id="pick">Choose PDF or photo</span></label>
+<div hidden id="selection">
+<div class="line"><strong id="filename"></strong><button id="remove" type="button">Clear</button></div>
+<div class="preview"><img id="page" alt="Selected sheet music"></div>
+<div class="line" id="range" hidden><label>First page <input id="first" type="number" min="1" value="1" required></label><label>Last page <input id="last" type="number" min="1" value="1" required></label></div>
+<div class="actions"><button id="start" type="submit">Scan</button><button id="cancel" type="button" hidden>Cancel</button><a id="save" download hidden>Save MusicXML</a></div>
+</div></form>
+<p id="state" role="status" aria-live="polite"></p>
+<progress id="progress" hidden aria-label="Scanning"></progress>
+<ul id="report"></ul>
+<p class="note" id="hint">Files stay on this device. The first scan downloads about 190 MB. Check triplets and handwriting carefully.</p>
+<footer><a href="credits.html">Source and licenses</a></footer>
+</main></body></html>

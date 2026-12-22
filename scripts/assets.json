@@ -1,0 +1,650 @@
+{
+  "decoder-worker.js": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/decoder-worker.js",
+    "4df02eee750cd1de22209fdf6dbed2bc31a3225d4054deab375e987b6fb97f22"
+  ],
+  "lib/onnxruntime-web@1.30.0/dist/ort-wasm-simd-threaded.asyncify.mjs": [
+    "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort-wasm-simd-threaded.asyncify.mjs",
+    "3d1c85995364bb643302fc6fd877a0c3ba5ae72401815e0f24828a53d9191e28"
+  ],
+  "lib/onnxruntime-web@1.30.0/dist/ort-wasm-simd-threaded.asyncify.wasm": [
+    "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort-wasm-simd-threaded.asyncify.wasm",
+    "39f9f0894d478800487ed9f7dbe92618498db320cf55c8e3d89adff8dce658da"
+  ],
+  "lib/onnxruntime-web@1.30.0/dist/ort.webgpu.min.mjs": [
+    "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.30.0/dist/ort.webgpu.min.mjs",
+    "3dffff71811bc13a3a3d9591c57ca5ee5735b8f5f3eaf789510b02bb040ae3a0"
+  ],
+  "lib/pdfjs-dist@6.4.299/build/pdf.min.mjs": [
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/build/pdf.min.mjs",
+    "57456c8e0c81e46be31174b499ef77f2b9f5ee46d04412ba627320a36755d4c2"
+  ],
+  "lib/pdfjs-dist@6.4.299/build/pdf.worker.min.mjs": [
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/build/pdf.worker.min.mjs",
+    "9536359f1b8367850d485731ca1d5e45c159a7b7a0912325e539937aa21ceb18"
+  ],
+  "lib/pdfjs-dist@6.4.299/wasm/jbig2.wasm": [
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/wasm/jbig2.wasm",
+    "466f45c2a61a698152fb5400c27e56ff2ceb73dcb71fde3fc366a502308eaab0"
+  ],
+  "lib/pdfjs-dist@6.4.299/wasm/openjpeg.wasm": [
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/wasm/openjpeg.wasm",
+    "95e5002597af0824004aa57b1900fe019715db389e37640b1e58395e42f00cc5"
+  ],
+  "models/decoder_pytorch_model_617-b37c78a93962ecd3b4d64c17c1e4e9452e695497.onnx": [
+    "https://github.com/liebharc/homr/releases/download/onnx_checkpoints/decoder_pytorch_model_617-b37c78a93962ecd3b4d64c17c1e4e9452e695497.zip",
+    "a9ec701ded132e720807b1d0910bc6ee0677cba1c2807a4d4c82cdf5ba48c691"
+  ],
+  "models/encoder_pytorch_model_617-b37c78a93962ecd3b4d64c17c1e4e9452e695497.onnx": [
+    "https://github.com/liebharc/homr/releases/download/onnx_checkpoints/encoder_pytorch_model_617-b37c78a93962ecd3b4d64c17c1e4e9452e695497.zip",
+    "5d3e126bf82659119f043d02e175049fb6caee258d10722655baa2e5dbbc0101"
+  ],
+  "models/segnet_308-3296ccd40960f90ca6ab9c035cca945675d30a0f.onnx": [
+    "https://github.com/liebharc/homr/releases/download/onnx_checkpoints/segnet_308-3296ccd40960f90ca6ab9c035cca945675d30a0f.zip",
+    "6ed36640db4ef5d223098b6d5efe4eda97c66b24a2c72faab8a018c749003a8d"
+  ],
+  "models/staff_pieces_h1-165e413e0edb2d8d2486e2bface8f345e6641ec9.onnx": [
+    "https://github.com/liebharc/homr/releases/download/onnx_checkpoints/staff_pieces_h1-165e413e0edb2d8d2486e2bface8f345e6641ec9.zip",
+    "24c77f647cb0f8f01480089c2f43648c7aead76e75d0ab26667445f3e2fd3f65"
+  ],
+  "models/staff_relations_pdmx2-cc40992a36690003f7ed2bebe197016f19242fa6.onnx": [
+    "https://github.com/liebharc/homr/releases/download/onnx_checkpoints/staff_relations_pdmx2-cc40992a36690003f7ed2bebe197016f19242fa6.zip",
+    "893336b40287303b335b3c9ff9c678316e6f00d95e87973fe12cd0e4d0b2a582"
+  ],
+  "omr/encoder_gpu.mjs": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr/encoder_gpu.mjs",
+    "04f21cc3c3bce595f9a472e7adf82b1ddcc8a48641519f58d8187258a8fa2fc4"
+  ],
+  "omr/encoder_gpu_kernels.mjs": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr/encoder_gpu_kernels.mjs",
+    "b54a1eb642cee51d101520c70fd4d33f65ae05e5a3c6aac734001326a5ee68b0"
+  ],
+  "omr/encoder_gpu_math.mjs": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr/encoder_gpu_math.mjs",
+    "d9adc659bbbcef95778f1c9b02900ef07b5b487084f5abfaadd8368e9f3180ac"
+  ],
+  "omr/encoder_pool.mjs": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr/encoder_pool.mjs",
+    "9d091af71af97fa17fcd70b6ccf988d09e390fbd363ecb01a0748184ad514731"
+  ],
+  "omr/encoder_worker.mjs": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr/encoder_worker.mjs",
+    "4cf586e08273773029a8a035e27ce6fa20c13b2602ceb7184305b35502045304"
+  ],
+  "omr/partsong_omr.wasm": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr/partsong_omr.wasm",
+    "24e261f40314888a92cee621b1cfed19f14f9d81dbecfa8eb20e6e9766c81b38"
+  ],
+  "omr/partsong_omr_fused.wasm": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr/partsong_omr_fused.wasm",
+    "49d3d01e79ad6a7a0db3436e1dcc3cb873315a0218053d583d3c9b8daf593859"
+  ],
+  "omr/partsong_omr_threads.wasm": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr/partsong_omr_threads.wasm",
+    "770be6e355d2ac3c58ba6790ae6fbc0111b4e201ed0671c8a66c86a79b664fda"
+  ],
+  "omr/partsong_omr_threads_fused.wasm": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr/partsong_omr_threads_fused.wasm",
+    "eb4e7d91c4dde1d3968dadaad6c2a031595a70bffa5426b3982ab19f1f8141dd"
+  ],
+  "omr-worker.js": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr-worker.js",
+    "e8ae688aba656a1e730cca44a023257b0537bfedbb2eec26bd8f32529cbd4d22"
+  ],
+  "sources/LICENSE_JBIG2": [
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/wasm/LICENSE_JBIG2",
+    "9e66b7f1b934a28b37f3bc4dac97915de1674271e79a0a88182a18ed9731b4d1"
+  ],
+  "sources/LICENSE_OPENJPEG": [
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/wasm/LICENSE_OPENJPEG",
+    "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6"
+  ],
+  "sources/LICENSE_PDFJS_JBIG2": [
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/wasm/LICENSE_PDFJS_JBIG2",
+    "aad3cce09842e00e9e11ad5e8fef8cc02fbc3a3768fe2f007443b9cee37aaee5"
+  ],
+  "sources/LICENSE_PDFJS_OPENJPEG": [
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/wasm/LICENSE_PDFJS_OPENJPEG",
+    "717fc62da03292dbb4dd0c8280bd4ce7bb8550dcf31d772bc93455fb50313425"
+  ],
+  "sources/LICENSE_WEIGHTS.md": [
+    "https://raw.githubusercontent.com/liebharc/homr/845a5ad5ffbb0b67abde9b32fcf90ea23f7cbc30/LICENSE_WEIGHTS.md",
+    "b4ce626aa516ccd6643072b7b30a7827aad2a7510c6c868f24d1a1bffa1e7298"
+  ],
+  "sources/ONNX.txt": [
+    "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.30.0/LICENSE",
+    "2f07c72751aed99790b8a4869cf2311df85a860b22ded05fa22803587a48922c"
+  ],
+  "sources/PDFJS.txt": [
+    "https://cdn.jsdelivr.net/npm/pdfjs-dist@6.4.299/LICENSE",
+    "0d542e0c8804e39aa7f37eb00da5a762149dc682d7829451287e11b938e94594"
+  ],
+  "sources/ThirdPartyNotices.txt": [
+    "https://raw.githubusercontent.com/microsoft/onnxruntime/v1.30.0/ThirdPartyNotices.txt",
+    "143764b952fdb1a7c69ce653bfba74a7744d6a8a573bfb73e235fba356c83de3"
+  ],
+  "source/partsong/LICENSE": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/LICENSE",
+    "a6de0dc64ada3b5141517c0167b109dfc2adb3d1d8b27ff1745f337331b2a5f4"
+  ],
+  "source/partsong/README.md": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/README.md",
+    "5db3cf9e658f6611fa58b47c411666a8410385efb25fc783a28b8dee6a283e09"
+  ],
+  "source/partsong/decoder-worker.js": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/decoder-worker.js",
+    "4df02eee750cd1de22209fdf6dbed2bc31a3225d4054deab375e987b6fb97f22"
+  ],
+  "source/partsong/omr-rs/.gitignore": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr-rs/.gitignore",
+    "c97ecfda4d205190b973232dcfdb0c29748521c2534dd866bcc782f30b086738"
+  ],
+  "source/partsong/omr-rs/Cargo.lock": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr-rs/Cargo.lock",
+    "5eafa5b8c42233c2c03b473dd13ad0786c26ef10eabf3807cf90d7aaf5367617"
+  ],
+  "source/partsong/omr-rs/Cargo.toml": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr-rs/Cargo.toml",
+    "151ad9cc75b22c9425ae691ba69ee48e12decf6d5e44fc408688d9b80eb6bc8e"
+  ],
+  "source/partsong/omr-rs/examples/drawn_check.rs": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr-rs/examples/drawn_check.rs",
+    "871a1c2699f89d78880912d53418c5c1d920947cffc2cbdc121d6c9a2e0c28e1"
+  ],
+  "source/partsong/omr-rs/src/drawn.rs": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr-rs/src/drawn.rs",
+    "15c2d0037c96f97adfdfd24f9e5a728d9b01759fb92f3a1769383ca54f5b9292"
+  ],
+  "source/partsong/omr-rs/src/layout.rs": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr-rs/src/layout.rs",
+    "ca5835aaec88b62755eff95434be08931db5dc26affed79a1c581a99b7d6b3b7"
+  ],
+  "source/partsong/omr-rs/src/lib.rs": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr-rs/src/lib.rs",
+    "0db49954eda93cca1851914cd3f9f10c330199e75bfc1bca6892340682e8f4ea"
+  ],
+  "source/partsong/omr-rs/src/staffs.rs": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr-rs/src/staffs.rs",
+    "1f15fa7678ffc2b6cd91000de3159ffec6f226ff9693f25ad816d634a7c104c1"
+  ],
+  "source/partsong/omr-worker.js": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/omr-worker.js",
+    "e8ae688aba656a1e730cca44a023257b0537bfedbb2eec26bd8f32529cbd4d22"
+  ],
+  "source/partsong/pdf-rs/.gitignore": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/pdf-rs/.gitignore",
+    "c97ecfda4d205190b973232dcfdb0c29748521c2534dd866bcc782f30b086738"
+  ],
+  "source/partsong/pdf-rs/Cargo.lock": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/pdf-rs/Cargo.lock",
+    "26c9ee2098254f7a746e7a669fe7007bac1de2afd94b5c93aae3d29c999cbe1a"
+  ],
+  "source/partsong/pdf-rs/Cargo.toml": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/pdf-rs/Cargo.toml",
+    "73852e3d3e8ef726d494cdf3a3ec0d18e98a4da5497fcfc085ca20c5e8d16c8d"
+  ],
+  "source/partsong/pdf-rs/src/lib.rs": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/pdf-rs/src/lib.rs",
+    "e7f2d2cba3124da30b80509e0a5e1b59f15d7301086414e7533a897157be08a4"
+  ],
+  "source/partsong/scripts/build-omr.sh": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/scripts/build-omr.sh",
+    "f604769b7dd668d14bdbbbe9357c2d868052d64978a7dcfa3664f32aa617e6a1"
+  ],
+  "source/partsong/scripts/fetch-libs.sh": [
+    "https://raw.githubusercontent.com/pzfreo/partsong/ad4b9d18d42b0acee138fc570c3e33f0074ac517/scripts/fetch-libs.sh",
+    "a88ec4004973a2618aa768d391af53b997315126db71a88ed2df0312274fa1ef"
+  ],
+  "source/homr-rs/Cargo.lock": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/Cargo.lock",
+    "b489a7953527713be9f81c5a44a2854ed5e41da7ef6f7ecea53f3272a4bbac28"
+  ],
+  "source/homr-rs/Cargo.toml": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/Cargo.toml",
+    "ff26543f51dd86e702c04111a8407d1f1771bfea5ee31ce26de44105d876d139"
+  ],
+  "source/homr-rs/LICENSE": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/LICENSE",
+    "a6de0dc64ada3b5141517c0167b109dfc2adb3d1d8b27ff1745f337331b2a5f4"
+  ],
+  "source/homr-rs/README.md": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/README.md",
+    "8af074db17d7ce50706125b9e553dc97eb6339aa779fde98017352bbddfd0267"
+  ],
+  "source/homr-rs/src/bin/bench.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/bench.rs",
+    "59ad00e40952a225af1a594747b88042b859ed38333f9b28f688b926515293c0"
+  ],
+  "source/homr-rs/src/bin/bench_decoder.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/bench_decoder.rs",
+    "6af4b77e7d616ef3f39492af16a85c98550a9028eeed49440bfbd1d68c0c1bc5"
+  ],
+  "source/homr-rs/src/bin/bench_page.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/bench_page.rs",
+    "dd9d9a86d2f8f883b1fe41364b766facb769eccd0b114c6d11443651f79ea906"
+  ],
+  "source/homr-rs/src/bin/bench_pre.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/bench_pre.rs",
+    "500253c2cbd34b8191e1782453dec3912e37ede4a7a7669d4924c74cfb794f93"
+  ],
+  "source/homr-rs/src/bin/check_argsort.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/check_argsort.rs",
+    "d8a7affa35486dc6989fe84388cbd3f41b7a32e2b7050df224050555647915ca"
+  ],
+  "source/homr-rs/src/bin/check_autocrop.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/check_autocrop.rs",
+    "5a085aa642297de1a920d41d2f844f4996aed9d1732171400d2fc9a4cf937d7b"
+  ],
+  "source/homr-rs/src/bin/check_contours.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/check_contours.rs",
+    "bab89fcbe9ec7f47e0b84c4d1362d794a5877709b929d15ebcc5363e13b4254a"
+  ],
+  "source/homr-rs/src/bin/check_decoder.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/check_decoder.rs",
+    "39babd0492c5bbed7a0965ba6a03288490b1e84b2fdf8b215da96646e2ba0912"
+  ],
+  "source/homr-rs/src/bin/check_gen.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/check_gen.rs",
+    "cc7414cfdbc90fce0d5000006bb0f1ff07e601d74361895e4989a5117e23c5f0"
+  ],
+  "source/homr-rs/src/bin/check_pages.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/check_pages.rs",
+    "f093778929710353ca679823b42204b6cb7125ee9c94ad619972f54c51c27779"
+  ],
+  "source/homr-rs/src/bin/check_parse.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/check_parse.rs",
+    "c2961f1df7c9379c3f2c0afe8295d8f46f7aca6a03a2b928b05f5257cbd4dcf0"
+  ],
+  "source/homr-rs/src/bin/check_relations.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/check_relations.rs",
+    "0e4b1953c89d071a7daf191c49c2e979152a52e3f045173223ffd53dc28fc497"
+  ],
+  "source/homr-rs/src/bin/check_segnet.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/check_segnet.rs",
+    "9db677907e07cbc883834d80fdf4d33642f66a388556b642fdf0d433eb828762"
+  ],
+  "source/homr-rs/src/bin/check_symbols.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/check_symbols.rs",
+    "85f6b10cd6f866dd3f9e8eb64bb4e4c7d04eba35fa99e2a3fe122791a5c613e6"
+  ],
+  "source/homr-rs/src/bin/check_systems.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/check_systems.rs",
+    "34199a7af7742940cb681ffed893074d0d077b4394fb9f36f6827445fbe6396d"
+  ],
+  "source/homr-rs/src/bin/compare.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/compare.rs",
+    "e8490c494309575705419937d6bc54eddb32000fd545ef85d5e7b66dc2472c80"
+  ],
+  "source/homr-rs/src/bin/dump_vocab.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/dump_vocab.rs",
+    "0ff57f8cbe2f1779142bbeb206fb1c6c7978b4e8f73ad50813c337e387daa773"
+  ],
+  "source/homr-rs/src/bin/mid.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/mid.rs",
+    "bc81c2400d6848db83355dd741c9b937208e7ec61411ea67f7d6105092cbbdc4"
+  ],
+  "source/homr-rs/src/bin/one.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/one.rs",
+    "effc8c8e33f6ae7dbebc6f6accec926741c491ca09ea8630ee08ac22b1322b1e"
+  ],
+  "source/homr-rs/src/bin/profile_crop.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/profile_crop.rs",
+    "4aca7fc192522faed8eec815ead2309d9543e3fd4216e8bc55056ff92c6e229b"
+  ],
+  "source/homr-rs/src/bin/profile_page.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/profile_page.rs",
+    "208fc342dfc7428c06e47b312c83458d2382712ba2dbd3134af802bf8c013bd9"
+  ],
+  "source/homr-rs/src/bin/profile_pre.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/bin/profile_pre.rs",
+    "8eb8d7dc350146e5b34fd08cf84b5b15c8da8b64fee2e667f73d59cf1b7544ba"
+  ],
+  "source/homr-rs/src/braces.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/braces.rs",
+    "1c8ee34078bc92ea8d4cb5e5c1c6638da9adbb630c259144f3b53357e8a6fec4"
+  ],
+  "source/homr-rs/src/contours.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/contours.rs",
+    "e14bd3a608439520223458cbaaa0b12fb6b4200d7d79da984767c6aeddc59061"
+  ],
+  "source/homr-rs/src/decoder/NOTICE.md": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/decoder/NOTICE.md",
+    "63321e6e72139db144981b58f763669765ba67dc8b7c211d4fc341077652cb92"
+  ],
+  "source/homr-rs/src/decoder/activation.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/decoder/activation.rs",
+    "c8b9176f59103e9f2b904dbd13277fe94a44c026abfa0e3781a1d924aee25674"
+  ],
+  "source/homr-rs/src/decoder/math.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/decoder/math.rs",
+    "8de1f3ce33a40e73c0b39e5ac136dd146c58a364fbb7753f7f7cd56c2f942614"
+  ],
+  "source/homr-rs/src/decoder/mod.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/decoder/mod.rs",
+    "46e0aa0b5defea4f274c66c9b071667eff801c315263f6e14bac99f59df44cbd"
+  ],
+  "source/homr-rs/src/decoder/profile.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/decoder/profile.rs",
+    "ce674cb9eb1ce4570b5dbb0c127515e6e7fff5906a06afdbc9f98106fa2ad690"
+  ],
+  "source/homr-rs/src/decoder/wasm.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/decoder/wasm.rs",
+    "8ba6240f97fc75221393a73a6eaec8a3d2d009a09f02c0d8c99491fc697bbe00"
+  ],
+  "source/homr-rs/src/ellipse.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/ellipse.rs",
+    "299fca8d8f44e2336368be9976262c7f08c03ff71533a08e79c7461193531451"
+  ],
+  "source/homr-rs/src/encoder/chunks.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/encoder/chunks.rs",
+    "afa0a6b10ffd881e99ef4b226cd9e3f928501a5fcf6f7a6a6dd07124fe4063cf"
+  ],
+  "source/homr-rs/src/encoder/gpu.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/encoder/gpu.rs",
+    "f75c19138fa7fd1d93938afbeada2a9c5c99dcb1d384bff278bff8646df93393"
+  ],
+  "source/homr-rs/src/encoder/gpu/certificate.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/encoder/gpu/certificate.rs",
+    "01f01899ad5701b0a775da1f3b5aae34cedf9adac70639d19caf6e6fff46827c"
+  ],
+  "source/homr-rs/src/encoder/kernels.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/encoder/kernels.rs",
+    "36422586ee200a8a3ec4b531e77c1edd30c477086292d5bd887e6e8daf3acadf"
+  ],
+  "source/homr-rs/src/encoder/mod.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/encoder/mod.rs",
+    "b70675a4a20c7f69d66da53ef7c50301bf919af0122d8fac5437a0e582e9d0ca"
+  ],
+  "source/homr-rs/src/encoder/parallel.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/encoder/parallel.rs",
+    "d4efba1290394c0f2224ff22e27e918eb1bd91533ce60b7c912890a8c7b7584b"
+  ],
+  "source/homr-rs/src/encoder/simd.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/encoder/simd.rs",
+    "c06eca2b10b07f2de79a6e578a3a1e75ea424e86174ab460ee6e232c52280901"
+  ],
+  "source/homr-rs/src/encoder/wasm.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/encoder/wasm.rs",
+    "a8d24e9589d480f2ec0a2afff5bfd9cde9735cd0426a72ce35a2d97332fe8de9"
+  ],
+  "source/homr-rs/src/geom.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/geom.rs",
+    "8bb697c4651f371355ef80fbe611f4f6ec3b72300bdca27900c9d81eecc2eaf6"
+  ],
+  "source/homr-rs/src/lib.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/lib.rs",
+    "4b0e34f9f46130fc76434351c632752c4f632b35ce62aa9fbb4aa43ed323f8ae"
+  ],
+  "source/homr-rs/src/music_xml/accidentals.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/music_xml/accidentals.rs",
+    "c783a80f28f4cdd2b96cbe2d904ec0660b535eddd164e241645bda697f05450c"
+  ],
+  "source/homr-rs/src/music_xml/builder.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/music_xml/builder.rs",
+    "b9b783d9f0f3f6e862f9f23e330a3ad2fd4a645c1bec7281bca394a406c3bbb6"
+  ],
+  "source/homr-rs/src/music_xml/mapping.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/music_xml/mapping.rs",
+    "20e50834bbea926e520a8825ca493614c5afcbd3ffe948e5cb2ec0766180d75f"
+  ],
+  "source/homr-rs/src/music_xml/mod.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/music_xml/mod.rs",
+    "8499f1d8cac1ffd3350199ae6219c764ef50e22ec1839bafad3b968ad57c61bb"
+  ],
+  "source/homr-rs/src/music_xml/model.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/music_xml/model.rs",
+    "db892cf3a7df3361a0fa8411f4333183d3ec3b48bf04e79b63813aaf552bde43"
+  ],
+  "source/homr-rs/src/music_xml/passes.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/music_xml/passes.rs",
+    "41123564f5a878c8e1b28ffd8618b42238bdd39667893bfa302d960ab9f0f4ed"
+  ],
+  "source/homr-rs/src/music_xml/tokens.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/music_xml/tokens.rs",
+    "5dc2f7329c1348ad4ae25ddd3404ec7e91316277d45d6ad4997c9fbf39c38379"
+  ],
+  "source/homr-rs/src/music_xml/tuplets.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/music_xml/tuplets.rs",
+    "8831ecb77abdfb0e514e625342b6095199aaf7723e19156656749abaa3bec866"
+  ],
+  "source/homr-rs/src/music_xml/writer.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/music_xml/writer.rs",
+    "be52706ea0ff6350357e25285f1a355527201eb53ed1e2f2e62bc9281bba416c"
+  ],
+  "source/homr-rs/src/musicxml.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/musicxml.rs",
+    "59d7d0a166baa7528debb5edc9477abf7a65566425f9b83c9863724aad2a4fa8"
+  ],
+  "source/homr-rs/src/npmath.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/npmath.rs",
+    "6e8993012e88b1624548ecfdc8dea17ef186ec43787f886dd3e1eff3b6192bf6"
+  ],
+  "source/homr-rs/src/onnx.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/onnx.rs",
+    "06c1d076736dc574e1f8cade52459b817d1604f71d457bd023309e6947f388c6"
+  ],
+  "source/homr-rs/src/page.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/page.rs",
+    "b8e985880ce4c578c0a5cf9dc1c05e21a13a85ba4d2c8c60dbaee9c698340b34"
+  ],
+  "source/homr-rs/src/polygon.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/polygon.rs",
+    "a8f67cbbff6640243fc09cdcf83737797192035ca0c2b61f00b9c0f7b2d20fd4"
+  ],
+  "source/homr-rs/src/preprocess.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/preprocess.rs",
+    "04f3701c88df260a6c917fab03a21f06c5035463ff36374319dcaef9eb7987ea"
+  ],
+  "source/homr-rs/src/raster.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/raster.rs",
+    "8c17577fa820e5a2cbd1109dcc562fd50fc52c59af8a2f4309acdfbe5bd95e8e"
+  ],
+  "source/homr-rs/src/rational.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/rational.rs",
+    "596bb10440eddcd1a8a6d54bd5a4df0bbd3fdab5fb23d2c26cd3bcd89e614e3d"
+  ],
+  "source/homr-rs/src/relations.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/relations.rs",
+    "c777d3e0b125f02b8ea99b98d9653b4bfe0d29d7c21d20abb739cadd053946ce"
+  ],
+  "source/homr-rs/src/relnet.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/relnet.rs",
+    "9857160f7d0f7179d9b7bb64b300f0b8ba6b9487e52ffe991808a6b9b990cf11"
+  ],
+  "source/homr-rs/src/score.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/score.rs",
+    "ce887168d5a968bad540384668ce64cfea687316cce4055c177970632eb3bf15"
+  ],
+  "source/homr-rs/src/segnet.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/segnet.rs",
+    "4014033cd5a0763f440339b71471919d9a288ce783c4c80fdc65b927e20da96c"
+  ],
+  "source/homr-rs/src/sintable.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/sintable.rs",
+    "a20f14f272177ece484849ad31e186004dfe62ebba3fea55798434ae98a511a2"
+  ],
+  "source/homr-rs/src/sme.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/sme.rs",
+    "aec25970f3c04a88e0641789450e621a7bea0ffba8f3d68ebef7b89ae7fabc1e"
+  ],
+  "source/homr-rs/src/staff.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/staff.rs",
+    "54dca4f4e54bb757cf1615ec074df1469859e01da40e610ee5a07742c646c4ba"
+  ],
+  "source/homr-rs/src/staff_image.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/staff_image.rs",
+    "57cc9a2b0d1b6e6a7ca1d7b946052033e5107018a8566ce7ddef7441ec077502"
+  ],
+  "source/homr-rs/src/symbols.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/symbols.rs",
+    "d104de406b0bd576b3486da2bd3f4e40eff0246d78737f20c53622dc119da39e"
+  ],
+  "source/homr-rs/src/systems.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/systems.rs",
+    "7710cda3ae5a17a6e89227f41a59d4a6f64f1419fa8a44b1d63993c3667e7292"
+  ],
+  "source/homr-rs/src/tokens.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/tokens.rs",
+    "e3e523887d5d77acfda9503714bf56f782f41d9e3912cc845c28d1ac7dc4f6bf"
+  ],
+  "source/homr-rs/src/triplets.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/triplets.rs",
+    "8511a6de332fca4c75a3090a041693429d5acec51f330d6b3a6532782e3ad0cf"
+  ],
+  "source/homr-rs/src/warp.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/src/warp.rs",
+    "4565bff4f5b997fdf90320d5046f3d9fc3bb3dc829fea7016a7ca732a21df48e"
+  ],
+  "source/homr-rs/tools/argsort_cases.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/argsort_cases.py",
+    "3fc2bca3cc7ab90a89425214a624d0d090188effd91cbbf0e583c1f6a75ba167"
+  ],
+  "source/homr-rs/tools/dump_autocrop.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/dump_autocrop.py",
+    "5b61166ab9bdb3de220836b9d3442ae147a482d578602a8d04503fb90fcc4b99"
+  ],
+  "source/homr-rs/tools/dump_canvases.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/dump_canvases.py",
+    "ab56227f38f7759908f5baaf47daa99bb1167f712ad065a6812ec5b1e7ff7f45"
+  ],
+  "source/homr-rs/tools/dump_decoder.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/dump_decoder.py",
+    "8b60d88008e589959c66f9866d2d2b9b3ec896f985391a5bea0458978e34e14d"
+  ],
+  "source/homr-rs/tools/dump_gen_cases.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/dump_gen_cases.py",
+    "c5e2cf7076b5651b7a61b4d88a4ad3dcccc78f81dc537b51307607aed69a3932"
+  ],
+  "source/homr-rs/tools/dump_mid.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/dump_mid.py",
+    "064faa7762344eeec146ee608059186dd05e843153ce60514d41d6d2164bda6d"
+  ],
+  "source/homr-rs/tools/dump_page.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/dump_page.py",
+    "9c71bfec8012935ab4f1970ddfec21106aa00b9ea648a307bfc9cf6aa84f7f9b"
+  ],
+  "source/homr-rs/tools/dump_segnet.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/dump_segnet.py",
+    "18524437d731a665b365fee001f5ddbd4f35c4b6ff1839b976937839ba515662"
+  ],
+  "source/homr-rs/tools/dump_staff.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/dump_staff.py",
+    "87ce59deff787af5a3cfbe04629a322405cad692c532f98bf0c2285850d4da0c"
+  ],
+  "source/homr-rs/tools/encoder_gpu.mjs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/encoder_gpu.mjs",
+    "04f21cc3c3bce595f9a472e7adf82b1ddcc8a48641519f58d8187258a8fa2fc4"
+  ],
+  "source/homr-rs/tools/encoder_gpu_kernels.mjs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/encoder_gpu_kernels.mjs",
+    "b54a1eb642cee51d101520c70fd4d33f65ae05e5a3c6aac734001326a5ee68b0"
+  ],
+  "source/homr-rs/tools/encoder_gpu_math.mjs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/encoder_gpu_math.mjs",
+    "d9adc659bbbcef95778f1c9b02900ef07b5b487084f5abfaadd8368e9f3180ac"
+  ],
+  "source/homr-rs/tools/encoder_pool.mjs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/encoder_pool.mjs",
+    "9d091af71af97fa17fcd70b6ccf988d09e390fbd363ecb01a0748184ad514731"
+  ],
+  "source/homr-rs/tools/encoder_worker.mjs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/encoder_worker.mjs",
+    "4cf586e08273773029a8a035e27ce6fa20c13b2602ceb7184305b35502045304"
+  ],
+  "source/homr-rs/tools/fuzz_gen.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/fuzz_gen.py",
+    "611f58b2ea4307800bb69d33db1daea62d3623c4031de80b606a88ff06b73cc3"
+  ],
+  "source/homr-rs/tools/homr_setup.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/homr_setup.py",
+    "742c2e12b3abaf4241049ba00abec249fe2e2ba4f28c6308d67a6a6bf56b2742"
+  ],
+  "source/homr-rs/tools/inspect_models.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/inspect_models.py",
+    "1a2f93103887678712345cb40cae66e0cf2f10b7cada12f6e02f700d883c5d31"
+  ],
+  "source/homr-rs/tools/instr.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/instr.py",
+    "8d024d790f55f1eb0cbb21f0eb7316d2af87a286fd86f2eb354accbdd24b921e"
+  ],
+  "source/homr-rs/tools/prepare_gpu_fc1.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/prepare_gpu_fc1.py",
+    "0adca4743b6946a19334e05dfabfbecb8fb3cb0165b0f544a65a788841b8ec95"
+  ],
+  "source/homr-rs/tools/probe_models.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/probe_models.py",
+    "456f85c1a72cb120aee922db30ba29d17befd2ddd4d1a2a4d6b61a148dc1cde8"
+  ],
+  "source/homr-rs/tools/record_decoder.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/record_decoder.py",
+    "1cd55be038830a3694a47b705455e50776ef2f140685e97ebbe1525515c08e0a"
+  ],
+  "source/homr-rs/tools/record_encoder_stages.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/record_encoder_stages.py",
+    "0daece3689181949cc6d54f7f7d6e5e6f224e7d44fd619c00547ce868bdbfa97"
+  ],
+  "source/homr-rs/tools/record_models.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/record_models.py",
+    "b2cbe8f5e8001b233d79434dd5975414c72927b0f18edb7c2e0c58b916f59cc8"
+  ],
+  "source/homr-rs/tools/replay_model_masks.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/replay_model_masks.py",
+    "98b3944e55f34829e9872adbd9c2b43f617ff8dbabd9f0e28df38b94f57eafb6"
+  ],
+  "source/homr-rs/tools/run_corpus.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/run_corpus.py",
+    "34233416ee875fd306910547c03bd9d48dd656e3431e272e094da58471d71b5c"
+  ],
+  "source/homr-rs/tools/synth_photos.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/synth_photos.py",
+    "a40d97fa7a70833406b85f50fd4cc64ad44caa0a807bf93b8e02d392d4676934"
+  ],
+  "source/homr-rs/tools/synth_staff_cases.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/synth_staff_cases.py",
+    "55f7837241abb4018dcd3d7356665ef2776a9230e8968fb5bdda9962b66be940"
+  ],
+  "source/homr-rs/tools/synth_systems.py": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/tools/synth_systems.py",
+    "3f7aa29f5b3d85af619b80438d83f715840711ab1e0eec95691d804b630b9fc8"
+  ],
+  "sources/Pillow.txt": [
+    "https://raw.githubusercontent.com/python-pillow/Pillow/12.1.1/LICENSE",
+    "17f240ae101143707e5e7303a5d800450d9ccc7475b463cedb555cefdb3c6ece"
+  ],
+  "sources/OpenCV.txt": [
+    "https://raw.githubusercontent.com/opencv/opencv/4.11.0/LICENSE",
+    "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  ],
+  "source/homr-rs/bench/check_encoder.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/bench/check_encoder.rs",
+    "46c61578d193392cf3858d42b7b13a85bbd3e3ea791aac542babcbf7a192ab47"
+  ],
+  "source/homr-rs/bench/check_encoder_ops.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/bench/check_encoder_ops.rs",
+    "f78d7126b214e7fc6b2aa55376d15e74abfd7c09bfb3f75f9e6ce62f59d94161"
+  ],
+  "source/homr-rs/bench/decode_contexts.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/bench/decode_contexts.rs",
+    "e90f9385fe4fc63430bd256528e7b29378c8fc0094b4aeb0115d91b43eb0ea27"
+  ],
+  "source/homr-rs/bench/encoder_bench.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/bench/encoder_bench.rs",
+    "211544eb39c60ef9b7f67cef5c6449c2d635c2be1fcca0d1dc16d19a5dabd490"
+  ],
+  "source/homr-rs/bench/encoder_corpus.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/bench/encoder_corpus.rs",
+    "f61c8238e874742fcc14ffa29767032a5d604508e621d81a98721a2352a17c2b"
+  ],
+  "source/homr-rs/bench/float_kernel.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/bench/float_kernel.rs",
+    "184b5fa5213b2b49b31640b9d70bfc6a201fd7fb0d89cd53ebca2512b59c28c2"
+  ],
+  "source/homr-rs/bench/gpu_plan_check.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/bench/gpu_plan_check.rs",
+    "f0b4e001816693b168d955cedaef5fbc601a2cf23fa91fa27ccf4e3314c39209"
+  ],
+  "source/homr-rs/bench/gpu_schedule.rs": [
+    "https://raw.githubusercontent.com/pzfreo/homr-rs/99ae47b221c7222003f075657e817d1882c7073b/bench/gpu_schedule.rs",
+    "736e046cd3b883ad93ad91001f311e7db1a67b40528b256ed4cdeca79423c668"
+  ]
+}
